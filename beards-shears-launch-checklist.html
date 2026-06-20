@@ -1,0 +1,1061 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Beards & Shears — Pre-Launch Checklist</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --orange: #FF9700;
+    --orange-dim: #cc7a00;
+    --black: #2C2B2A;
+    --white: #FAFAF8;
+    --grey-1: #F4F2EE;
+    --grey-2: #E5E2DC;
+    --grey-3: #B0ADA6;
+    --red: #D94040;
+    --green: #2E8B57;
+    --blue: #2563EB;
+    --purple: #7C3AED;
+  }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--black);
+    color: var(--white);
+    min-height: 100vh;
+    padding: 0;
+  }
+
+  /* ── HEADER ── */
+  .header {
+    background: var(--black);
+    border-bottom: 2px solid var(--orange);
+    padding: 24px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .brand-icon {
+    width: 40px; height: 40px;
+    background: var(--orange);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+  }
+
+  .brand-name {
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--orange);
+  }
+
+  .brand-sub {
+    font-size: 11px;
+    color: var(--grey-3);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  .launch-badge {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255, 151, 0, 0.12);
+    border: 1px solid rgba(255, 151, 0, 0.4);
+    padding: 8px 16px;
+    border-radius: 100px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--orange);
+  }
+
+  .dot-pulse {
+    width: 8px; height: 8px;
+    background: var(--orange);
+    border-radius: 50%;
+    animation: pulse 1.4s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.85); }
+  }
+
+  /* ── PROGRESS BAR ── */
+  .progress-bar {
+    background: #3a3937;
+    height: 4px;
+    width: 100%;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: var(--orange);
+    width: 0%;
+    transition: width 0.4s ease;
+  }
+
+  /* ── MAIN ── */
+  .main {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 40px 24px 80px;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    margin-bottom: 36px;
+    padding: 32px;
+    background: rgba(255, 151, 0, 0.06);
+    border: 1px solid rgba(255, 151, 0, 0.2);
+    border-radius: 16px;
+  }
+
+  .hero h1 {
+    font-size: 28px;
+    font-weight: 900;
+    line-height: 1.2;
+    margin-bottom: 8px;
+  }
+
+  .hero h1 span { color: var(--orange); }
+
+  .hero p {
+    font-size: 14px;
+    color: var(--grey-3);
+    line-height: 1.6;
+    max-width: 560px;
+  }
+
+  .summary-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 20px;
+  }
+
+  .pill {
+    padding: 6px 14px;
+    border-radius: 100px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    display: flex; align-items: center; gap: 6px;
+  }
+
+  .pill-red { background: rgba(217, 64, 64, 0.15); color: #FF7070; border: 1px solid rgba(217,64,64,0.3); }
+  .pill-orange { background: rgba(255, 151, 0, 0.15); color: var(--orange); border: 1px solid rgba(255,151,0,0.3); }
+  .pill-green { background: rgba(46, 139, 87, 0.15); color: #5DC98A; border: 1px solid rgba(46,139,87,0.3); }
+  .pill-blue { background: rgba(37, 99, 235, 0.15); color: #7BA9FF; border: 1px solid rgba(37,99,235,0.3); }
+
+  /* ── COUNTER ── */
+  .counter-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 12px;
+    margin-bottom: 36px;
+  }
+
+  .counter-card {
+    background: #1e1d1c;
+    border: 1px solid #3a3937;
+    border-radius: 12px;
+    padding: 16px;
+    text-align: center;
+  }
+
+  .counter-number {
+    font-size: 28px;
+    font-weight: 900;
+    color: var(--orange);
+    display: block;
+  }
+
+  .counter-label {
+    font-size: 11px;
+    color: var(--grey-3);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-top: 2px;
+  }
+
+  /* ── SECTION ── */
+  .section {
+    margin-bottom: 28px;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 20px;
+    border-radius: 12px 12px 0 0;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .section-header.priority-critical { background: rgba(217, 64, 64, 0.15); border: 1px solid rgba(217,64,64,0.3); }
+  .section-header.priority-high { background: rgba(255, 151, 0, 0.15); border: 1px solid rgba(255,151,0,0.3); }
+  .section-header.priority-medium { background: rgba(37, 99, 235, 0.12); border: 1px solid rgba(37,99,235,0.25); }
+  .section-header.priority-low { background: rgba(46, 139, 87, 0.12); border: 1px solid rgba(46,139,87,0.25); }
+
+  .section-icon { font-size: 20px; }
+
+  .section-title {
+    font-size: 15px;
+    font-weight: 800;
+    flex: 1;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  .section-header.priority-critical .section-title { color: #FF7070; }
+  .section-header.priority-high .section-title { color: var(--orange); }
+  .section-header.priority-medium .section-title { color: #7BA9FF; }
+  .section-header.priority-low .section-title { color: #5DC98A; }
+
+  .section-count {
+    font-size: 12px;
+    color: var(--grey-3);
+    font-weight: 600;
+  }
+
+  .section-chevron {
+    font-size: 12px;
+    color: var(--grey-3);
+    transition: transform 0.2s;
+  }
+
+  .section-body {
+    border: 1px solid #3a3937;
+    border-top: none;
+    border-radius: 0 0 12px 12px;
+    overflow: hidden;
+  }
+
+  .section-body.collapsed { display: none; }
+
+  /* ── CHECKLIST ITEM ── */
+  .check-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 14px 20px;
+    border-bottom: 1px solid #2a2928;
+    cursor: pointer;
+    transition: background 0.15s;
+    position: relative;
+  }
+
+  .check-item:last-child { border-bottom: none; }
+  .check-item:hover { background: rgba(255,255,255,0.03); }
+  .check-item.checked { opacity: 0.5; }
+  .check-item.checked .item-text { text-decoration: line-through; }
+
+  .checkbox {
+    width: 20px; height: 20px;
+    border: 2px solid #4a4947;
+    border-radius: 5px;
+    flex-shrink: 0;
+    margin-top: 1px;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.15s;
+    background: transparent;
+  }
+
+  .check-item.checked .checkbox {
+    background: var(--orange);
+    border-color: var(--orange);
+  }
+
+  .check-mark {
+    opacity: 0;
+    font-size: 12px;
+    color: var(--black);
+    font-weight: 900;
+  }
+
+  .check-item.checked .check-mark { opacity: 1; }
+
+  .item-content { flex: 1; }
+
+  .item-text {
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--white);
+  }
+
+  .item-note {
+    font-size: 12px;
+    color: var(--grey-3);
+    margin-top: 4px;
+    line-height: 1.5;
+  }
+
+  .item-tag {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-right: 4px;
+    margin-bottom: 4px;
+  }
+
+  .tag-shiprocket { background: rgba(124, 58, 237, 0.2); color: #C4A8FF; border: 1px solid rgba(124,58,237,0.3); }
+  .tag-shopify { background: rgba(37, 99, 235, 0.2); color: #7BA9FF; border: 1px solid rgba(37,99,235,0.3); }
+  .tag-desktop { background: rgba(255, 151, 0, 0.2); color: var(--orange); border: 1px solid rgba(255,151,0,0.3); }
+  .tag-reviews { background: rgba(46, 139, 87, 0.2); color: #5DC98A; border: 1px solid rgba(46,139,87,0.3); }
+  .tag-critical { background: rgba(217, 64, 64, 0.2); color: #FF7070; border: 1px solid rgba(217,64,64,0.3); }
+  .tag-meta { background: rgba(37, 99, 235, 0.15); color: #9BB8FF; border: 1px solid rgba(37,99,235,0.2); }
+  .tag-google { background: rgba(234, 67, 53, 0.15); color: #FF9999; border: 1px solid rgba(234,67,53,0.2); }
+
+  /* ── NOTES PANEL ── */
+  .notes-panel {
+    background: #1e1d1c;
+    border: 1px solid rgba(255,151,0,0.2);
+    border-radius: 12px;
+    padding: 20px;
+    margin-top: 32px;
+  }
+
+  .notes-panel h3 {
+    font-size: 13px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--orange);
+    margin-bottom: 12px;
+  }
+
+  .notes-panel textarea {
+    width: 100%;
+    background: #2a2928;
+    border: 1px solid #3a3937;
+    border-radius: 8px;
+    padding: 12px;
+    color: var(--white);
+    font-family: 'Nunito', sans-serif;
+    font-size: 13px;
+    resize: vertical;
+    min-height: 80px;
+    outline: none;
+    transition: border 0.15s;
+  }
+
+  .notes-panel textarea:focus { border-color: var(--orange); }
+  .notes-panel textarea::placeholder { color: var(--grey-3); }
+
+  /* ── FOOTER ── */
+  .footer-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 20px;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 800;
+    font-family: 'Nunito', sans-serif;
+    cursor: pointer;
+    border: none;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    transition: opacity 0.15s, transform 0.1s;
+  }
+
+  .btn:active { transform: scale(0.97); }
+  .btn:hover { opacity: 0.88; }
+
+  .btn-primary { background: var(--orange); color: var(--black); }
+  .btn-ghost { background: transparent; color: var(--grey-3); border: 1px solid #3a3937; }
+
+  /* ── LAUNCH GATE ── */
+  .launch-gate {
+    background: linear-gradient(135deg, rgba(255,151,0,0.08) 0%, rgba(44,43,42,0) 60%);
+    border: 1px solid rgba(255,151,0,0.25);
+    border-radius: 16px;
+    padding: 28px;
+    margin-top: 32px;
+    text-align: center;
+  }
+
+  .launch-gate h2 {
+    font-size: 20px;
+    font-weight: 900;
+    color: var(--orange);
+    margin-bottom: 8px;
+  }
+
+  .launch-gate p {
+    font-size: 13px;
+    color: var(--grey-3);
+    margin-bottom: 20px;
+  }
+
+  .launch-gate-progress {
+    font-size: 36px;
+    font-weight: 900;
+    color: var(--white);
+    margin-bottom: 4px;
+  }
+
+  .launch-gate-sub { font-size: 12px; color: var(--grey-3); }
+
+  /* collapse toggle */
+  .section-header[aria-expanded="false"] .section-chevron { transform: rotate(-90deg); }
+
+  @media (max-width: 600px) {
+    .main { padding: 24px 16px 60px; }
+    .hero { padding: 20px; }
+    .hero h1 { font-size: 22px; }
+    .header { padding: 16px 20px; }
+  }
+
+  /* Print */
+  @media print {
+    body { background: white; color: black; }
+    .header { position: static; }
+    .section-header.priority-critical { background: #ffeaea !important; }
+    .section-header.priority-high { background: #fff3e0 !important; }
+  }
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="brand">
+    <div class="brand-icon">✂️</div>
+    <div>
+      <div class="brand-name">Beards & Shears</div>
+      <div class="brand-sub">Pre-Launch Testing Checklist</div>
+    </div>
+  </div>
+  <div class="launch-badge">
+    <div class="dot-pulse"></div>
+    Going Live at 2 AM
+  </div>
+</header>
+<div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+
+<main class="main">
+
+  <div class="hero">
+    <h1>Test Before You <span>Go Live.</span></h1>
+    <p>Comprehensive checklist for tonight's launch — desktop optimization, review section, and Shiprocket checkout. Check every item before flipping the switch at 2 AM.</p>
+    <div class="summary-pills">
+      <div class="pill pill-red">🚨 Critical — Do Not Skip</div>
+      <div class="pill pill-orange">⚡ Current Work — Tonight's Changes</div>
+      <div class="pill pill-blue">🔵 Standard Shopify Checks</div>
+      <div class="pill pill-green">✅ Post-Launch Monitor</div>
+    </div>
+  </div>
+
+  <div class="counter-row">
+    <div class="counter-card">
+      <span class="counter-number" id="cntTotal">0</span>
+      <div class="counter-label">Total Items</div>
+    </div>
+    <div class="counter-card">
+      <span class="counter-number" id="cntDone">0</span>
+      <div class="counter-label">Checked Off</div>
+    </div>
+    <div class="counter-card">
+      <span class="counter-number" id="cntLeft">0</span>
+      <div class="counter-label">Remaining</div>
+    </div>
+    <div class="counter-card">
+      <span class="counter-number" id="cntPct">0%</span>
+      <div class="counter-label">Ready</div>
+    </div>
+  </div>
+
+  <!-- ──────────────────────────────────────────── -->
+  <!-- SECTION 1: SHIPROCKET CHECKOUT -->
+  <!-- ──────────────────────────────────────────── -->
+  <div class="section">
+    <div class="section-header priority-critical" onclick="toggleSection(this)" aria-expanded="true">
+      <span class="section-icon">🚀</span>
+      <span class="section-title">Shiprocket Checkout Button</span>
+      <span class="section-count" data-section-count></span>
+      <span class="section-chevron">▼</span>
+    </div>
+    <div class="section-body" data-section-body>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="checkbox"><span class="check-mark">✓</span></div>
+        <div class="item-content">
+          <div class="item-content"><span class="item-tag tag-shiprocket">Shiprocket</span><span class="item-tag tag-critical">Critical</span></div>
+          <div class="item-text">Complete a full end-to-end test order using Shiprocket checkout button</div>
+          <div class="item-note">Use a real mobile number. Go from Product → Add to Cart → Shiprocket Checkout → OTP → Address → Payment page. Don't just test up to the button click — complete the full flow.</div>
+        </div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="checkbox"><span class="check-mark">✓</span></div>
+        <div class="item-content">
+          <div class="item-content"><span class="item-tag tag-shiprocket">Shiprocket</span><span class="item-tag tag-critical">Critical</span></div>
+          <div class="item-text">OTP screen loads correctly on mobile + desktop</div>
+          <div class="item-note">This was your biggest CVR killer before. Confirm the OTP screen doesn't freeze or give a blank page error on both devices.</div>
+        </div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="checkbox"><span class="check-mark">✓</span></div>
+        <div class="item-content">
+          <div class="item-content"><span class="item-tag tag-shiprocket">Shiprocket</span></div>
+          <div class="item-text">Payment gateway shows all UPI / Card / COD options correctly</div>
+          <div class="item-note">Check that Razorpay or whichever PG loads fully. COD option must appear for eligible pincodes.</div>
+        </div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="checkbox"><span class="check-mark">✓</span></div>
+        <div class="item-content">
+          <div class="item-content"><span class="item-tag tag-shiprocket">Shiprocket</span><span class="item-tag tag-critical">Critical</span></div>
+          <div class="item-text">Order confirmed in Shopify admin after a test Shiprocket checkout</div>
+          <div class="item-note">Place a test order all the way through and verify it shows up in Shopify Orders panel with correct product, price, and customer details.</div>
+        </div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="checkbox"><span class="check-mark">✓</span></div>
+        <div class="item-content">
+          <div class="item-content"><span class="item-tag tag-shiprocket">Shiprocket</span></div>
+          <div class="item-text">Checkout button position is correct on mobile AND desktop</div>
+          <div class="item-note">The button should be above the fold on mobile cart page. Check it's not hidden behind sticky nav or footer.</div>
+        </div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="checkbox"><span class="check-mark">✓</span></div>
+        <div class="item-content">
+          <div class="item-content"><span class="item-tag tag-shiprocket">Shiprocket</span></div>
+          <div class="item-text">Shiprocket checkout handles discount codes properly</div>
+          <div class="item-note">Apply a live discount code before hitting checkout — confirm the discounted price carries through to the Shiprocket payment screen.</div>
+        </div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="checkbox"><span class="check-mark">✓</span></div>
+        <div class="item-content">
+          <div class="item-content"><span class="item-tag tag-shiprocket">Shiprocket</span></div>
+          <div class="item-text">Order confirmation email / SMS fires after successful payment</div>
+          <div class="item-note">Check that the customer gets a confirmation. And that Shiprocket sends the tracking link once the order is created.</div>
+        </div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="checkbox"><span class="check-mark">✓</span></div>
+        <div class="item-content">
+          <div class="item-content"><span class="item-tag tag-shiprocket">Shiprocket</span></div>
+          <div class="item-text">Test on slow 4G network (throttle in Chrome DevTools)</div>
+          <div class="item-note">Simulate "Fast 4G" in Chrome DevTools Network tab → confirm checkout button loads + Shiprocket page opens in under 4 seconds. Most customers are on mobile data.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 2: DESKTOP OPTIMIZATION -->
+  <div class="section">
+    <div class="section-header priority-high" onclick="toggleSection(this)" aria-expanded="true">
+      <span class="section-icon">🖥️</span>
+      <span class="section-title">Desktop Optimization</span>
+      <span class="section-count" data-section-count></span>
+      <span class="section-chevron">▼</span>
+    </div>
+    <div class="section-body" data-section-body>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="checkbox"><span class="check-mark">✓</span></div>
+        <div class="item-content">
+          <div class="item-content"><span class="item-tag tag-desktop">Desktop</span><span class="item-tag tag-critical">Critical</span></div>
+          <div class="item-text">Test on actual desktop screen at 1280px, 1440px, and 1920px widths</div>
+          <div class="item-note">Open Chrome DevTools → Responsive → set these exact widths. Every section should look intentional at each size. Pay special attention to hero, product section, and footer.</div>
+        </div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="checkbox"><span class="check-mark">✓</span></div>
+        <div class="item-content">
+          <div class="item-content"><span class="item-tag tag-desktop">Desktop</span></div>
+          <div class="item-text">Hero section — image + text alignment is correct on desktop</div>
+          <div class="item-note">Hero images that look fine on mobile often look off-center or pixelated on desktop. Confirm the hero CTA is clearly visible without scrolling.</div>
+        </div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="checkbox"><span class="check-mark">✓</span></div>
+        <div class="item-content">
+          <div class="item-content"><span class="item-tag tag-desktop">Desktop</span></div>
+          <div class="item-text">Product page layout — images, description, and buy button are above the fold on desktop</div>
+          <div class="item-note">On a 1440px screen, the "Add to Cart / Checkout" CTA must be visible without scrolling. This is especially critical for your WHF product page.</div>
+        </div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="checkbox"><span class="check-mark">✓</span></div>
+        <div class="item-content">
+          <div class="item-content"><span class="item-tag tag-desktop">Desktop</span></div>
+          <div class="item-text">Navigation bar — all links work, hover states look correct, no overflow</div>
+          <div class="item-note">Click every nav link on desktop. Check that dropdown menus (if any) don't clip or get cut off at the edges.</div>
+        </div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="checkbox"><span class="check-mark">✓</span></div>
+        <div class="item-content">
+          <div class="item-content"><span class="item-tag tag-desktop">Desktop</span></div>
+          <div class="item-text">Fonts load correctly — Nunito renders on desktop Chrome, Safari, Firefox</div>
+          <div class="item-note">Google Fonts can sometimes fail or load slowly. Check that your brand font isn't falling back to a system serif/sans anywhere.</div>
+        </div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="checkbox"><span class="check-mark">✓</span></div>
+        <div class="item-content">
+          <div class="item-content"><span class="item-tag tag-desktop">Desktop</span></div>
+          <div class="item-text">No horizontal scroll appears on any desktop page</div>
+          <div class="item-note">A common desktop bug. Check Home, Product, Cart, and Collection pages. Any element overflowing horizontally will look broken to desktop users.</div>
+        </div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="checkbox"><span class="check-mark">✓</span></div>
+        <div class="item-content">
+          <div class="item-content"><span class="item-tag tag-desktop">Desktop</span></div>
+          <div class="item-text">Product image gallery — zoom / click works on desktop</div>
+          <div class="item-note">Desktop users often expect click-to-zoom on product images. Test it actually works and doesn't open a broken modal.</div>
+        </div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="checkbox"><span class="check-mark">✓</span></div>
+        <div class="item-content">
+          <div class="item-content"><span class="item-tag tag-desktop">Desktop</span></div>
+          <div class="item-text">Page speed on desktop — Shopify Speed Score or GTMetrix check</div>
+          <div class="item-note">Run a quick GTMetrix or Google PageSpeed Insights test on the homepage and product page. Target 70+ score. Flag any LCP (Largest Contentful Paint) above 4s.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 3: REVIEW SECTION -->
+  <div class="section">
+    <div class="section-header priority-high" onclick="toggleSection(this)" aria-expanded="true">
+      <span class="section-icon">⭐</span>
+      <span class="section-title">Review Section</span>
+      <span class="section-count" data-section-count></span>
+      <span class="section-chevron">▼</span>
+    </div>
+    <div class="section-body" data-section-body>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="checkbox"><span class="check-mark">✓</span></div>
+        <div class="item-content">
+          <div class="item-content"><span class="item-tag tag-reviews">Reviews</span><span class="item-tag tag-critical">Critical</span></div>
+          <div class="item-text">Review section renders correctly on both mobile and desktop</div>
+          <div class="item-note">View the product page on a 375px mobile and 1440px desktop. Star ratings must be clearly visible. Review text must be readable (not truncated strangely).</div>
+        </div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="checkbox"><span class="check-mark">✓</span></div>
+        <div class="item-content">
+          <div class="item-content"><span class="item-tag tag-reviews">Reviews</span></div>
+          <div class="item-text">At least 10–15 real reviews are showing before launch</div>
+          <div class="item-note">Empty or near-empty review section reduces trust. Import existing reviews (from Amazon / Shopify Judge.me / Google) before going live. Credibility is everything for WHF.</div>
+        </div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="checkbox"><span class="check-mark">✓</span></div>
+        <div class="item-content">
+          <div class="item-content"><span class="item-tag tag-reviews">Reviews</span></div>
+          <div class="item-text">Star rating widget shows aggregate rating (e.g. 4.7 ★) near product title</div>
+          <div class="item-note">The aggregate rating near the product name is the most important trust signal. Check it shows above the fold on product pages, especially WHF.</div>
+        </div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="checkbox"><span class="check-mark">✓</span></div>
+        <div class="item-content">
+          <div class="item-content"><span class="item-tag tag-reviews">Reviews</span></div>
+          <div class="item-text">Review photos / images load without broken image placeholders</div>
+          <div class="item-note">If using a review app (Judge.me, Yotpo, Okendo), check that user-submitted photos actually render and aren't showing broken image icons.</div>
+        </div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="checkbox"><span class="check-mark">✓</span></div>
+        <div class="item-content">
+          <div class="item-content"><span class="item-tag tag-reviews">Reviews</span></div>
+          <div class="item-text">Review section doesn't break Shiprocket checkout button position</div>
+          <div class="item-note">Adding a reviews section can push the "Add to Cart" / Shiprocket button down below the fold. Re-check the CTA position after adding reviews.</div>
+        </div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="checkbox"><span class="check-mark">✓</span></div>
+        <div class="item-content">
+          <div class="item-content"><span class="item-tag tag-reviews">Reviews</span></div>
+          <div class="item-text">"Write a Review" form works and submits without errors</div>
+          <div class="item-note">Fill in the review form on your product page as a test. Submit it. Confirm it either goes live immediately or shows a "pending approval" message (not a 404 or blank page).</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 4: TRACKING & PIXELS (CRITICAL) -->
+  <div class="section">
+    <div class="section-header priority-critical" onclick="toggleSection(this)" aria-expanded="true">
+      <span class="section-icon">📡</span>
+      <span class="section-title">Tracking, Pixels & Conversion Events</span>
+      <span class="section-count" data-section-count></span>
+      <span class="section-chevron">▼</span>
+    </div>
+    <div class="section-body" data-section-body>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="checkbox"><span class="check-mark">✓</span></div>
+        <div class="item-content">
+          <div class="item-content"><span class="item-tag tag-meta">Meta</span><span class="item-tag tag-critical">Critical</span></div>
+          <div class="item-text">Meta Pixel fires correctly — check with Meta Pixel Helper Chrome extension</div>
+          <div class="item-note">You had a duplicate pixel issue earlier that degraded account trust. Install Meta Pixel Helper → visit your site → confirm ONLY ONE pixel ID fires on PageView. No duplicates.</div>
+        </div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="checkbox"><span class="check-mark">✓</span></div>
+        <div class="item-content">
+          <div class="item-content"><span class="item-tag tag-meta">Meta</span><span class="item-tag tag-critical">Critical</span></div>
+          <div class="item-text">Purchase event fires after a Shiprocket checkout test order</div>
+          <div class="item-note">Since Shiprocket is a 3rd-party checkout, the Purchase pixel event might NOT fire automatically from Shopify. Verify via Meta Events Manager that a Purchase event was received after your test order.</div>
+        </div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="checkbox"><span class="check-mark">✓</span></div>
+        <div class="item-content">
+          <div class="item-content"><span class="item-tag tag-google">Google</span><span class="item-tag tag-critical">Critical</span></div>
+          <div class="item-text">Google Ads conversion tag fires on purchase / thank you page</div>
+          <div class="item-note">Check via Google Tag Assistant. Given Shiprocket's 3rd-party checkout, confirm the "thank you / order confirmed" page still fires your Google Ads conversion tag. Otherwise your campaign ROAS data will be broken.</div>
+        </div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="checkbox"><span class="check-mark">✓</span></div>
+        <div class="item-content">
+          <div class="item-content"><span class="item-tag tag-meta">Meta</span></div>
+          <div class="item-text">AddToCart event fires when user taps the Add to Cart button</div>
+          <div class="item-note">Confirm via Pixel Helper. ATC event is critical for your retargeting campaigns.</div>
+        </div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="checkbox"><span class="check-mark">✓</span></div>
+        <div class="item-content">
+          <div class="item-content"><span class="item-tag tag-meta">Meta</span></div>
+          <div class="item-text">InitiateCheckout event fires when user hits the Shiprocket checkout button</div>
+          <div class="item-note">This event is often missed with 3rd party checkouts. Test it separately from AddToCart.</div>
+        </div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="checkbox"><span class="check-mark">✓</span></div>
+        <div class="item-content">
+          <div class="item-content"><span class="item-tag tag-google">Google</span></div>
+          <div class="item-text">Google Analytics (GA4) — session tracking active and not blocked by Shiprocket</div>
+          <div class="item-note">Since Shiprocket redirects the user away from your Shopify domain, GA4 session data may break at checkout. Verify GA4 is tracking sessions and not dropping them mid-funnel.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 5: STANDARD SHOPIFY -->
+  <div class="section">
+    <div class="section-header priority-medium" onclick="toggleSection(this)" aria-expanded="false">
+      <span class="section-icon">🛒</span>
+      <span class="section-title">Standard Shopify Checks</span>
+      <span class="section-count" data-section-count></span>
+      <span class="section-chevron">▼</span>
+    </div>
+    <div class="section-body collapsed" data-section-body>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="checkbox"><span class="check-mark">✓</span></div>
+        <div class="item-content">
+          <div class="item-content"><span class="item-tag tag-shopify">Shopify</span></div>
+          <div class="item-text">All product images load — no broken placeholders</div>
+          <div class="item-note">Check the collection page and each individual product page. Resize browser to confirm images are responsive.</div>
+        </div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="checkbox"><span class="check-mark">✓</span></div>
+        <div class="item-content">
+          <div class="item-content"><span class="item-tag tag-shopify">Shopify</span></div>
+          <div class="item-text">Product prices display correctly — no ₹0 or wrong MRP showing</div>
+          <div class="item-note">Double-check the WHF product (₹649 MRP). If you have a compare-at price, ensure the strike-through price and sale price are both correct.</div>
+        </div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="checkbox"><span class="check-mark">✓</span></div>
+        <div class="item-content">
+          <div class="item-content"><span class="item-tag tag-shopify">Shopify</span></div>
+          <div class="item-text">404 pages are branded — not the default Shopify error page</div>
+          <div class="item-note">Test by visiting yourstore.com/nonsense-url. If you get Shopify's generic 404, customize it from Online Store → Themes → Edit → 404 template.</div>
+        </div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="checkbox"><span class="check-mark">✓</span></div>
+        <div class="item-content">
+          <div class="item-content"><span class="item-tag tag-shopify">Shopify</span></div>
+          <div class="item-text">Favicon is set (not the default Shopify icon)</div>
+          <div class="item-note">Tiny detail but looks unprofessional. Settings → Online Store → Favicon → upload your logo icon.</div>
+        </div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="checkbox"><span class="check-mark">✓</span></div>
+        <div class="item-content">
+          <div class="item-content"><span class="item-tag tag-shopify">Shopify</span></div>
+          <div class="item-text">Policies pages exist — Refund, Privacy, Terms, Shipping</div>
+          <div class="item-note">Required legally and builds trust at checkout. Settings → Policies → auto-generate the text, then customize.</div>
+        </div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="checkbox"><span class="check-mark">✓</span></div>
+        <div class="item-content">
+          <div class="item-content"><span class="item-tag tag-shopify">Shopify</span></div>
+          <div class="item-text">Contact page works — form submits and email is received</div>
+          <div class="item-note">Submit a test message on your contact page. Confirm it arrives in your inbox within 2 minutes.</div>
+        </div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="checkbox"><span class="check-mark">✓</span></div>
+        <div class="item-content">
+          <div class="item-content"><span class="item-tag tag-shopify">Shopify</span></div>
+          <div class="item-text">SMS / Email marketing opt-in at checkout doesn't force subscription</div>
+          <div class="item-note">TRAI regulations in India require this to be opt-in, not pre-ticked. Check the Shiprocket checkout form as well.</div>
+        </div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="checkbox"><span class="check-mark">✓</span></div>
+        <div class="item-content">
+          <div class="item-content"><span class="item-tag tag-shopify">Shopify</span></div>
+          <div class="item-text">Test on real iPhone (Safari) and real Android (Chrome) — not just DevTools</div>
+          <div class="item-note">DevTools device emulation is not the same as a real phone. Run through the entire purchase flow on an actual phone. Especially test the Shiprocket checkout pop-up / redirect behaviour.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 6: SEO & SOCIAL META -->
+  <div class="section">
+    <div class="section-header priority-medium" onclick="toggleSection(this)" aria-expanded="false">
+      <span class="section-icon">🔍</span>
+      <span class="section-title">SEO & Social Share</span>
+      <span class="section-count" data-section-count></span>
+      <span class="section-chevron">▼</span>
+    </div>
+    <div class="section-body collapsed" data-section-body>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="checkbox"><span class="check-mark">✓</span></div>
+        <div class="item-content">
+          <div class="item-content"><span class="item-tag tag-shopify">SEO</span></div>
+          <div class="item-text">Homepage meta title + description are set (not "Debut" or default)</div>
+          <div class="item-note">Online Store → Preferences → set title + description with your brand keywords. Aim for: "Beards & Shears — Instant White Hair Fixer for Men | Free Shipping India"</div>
+        </div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="checkbox"><span class="check-mark">✓</span></div>
+        <div class="item-content">
+          <div class="item-content"><span class="item-tag tag-shopify">SEO</span></div>
+          <div class="item-text">OG (Open Graph) image is set for social sharing</div>
+          <div class="item-note">When someone shares your link on WhatsApp/Instagram, does a good product image show? Test using opengraph.xyz — paste your URL and see the preview.</div>
+        </div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="checkbox"><span class="check-mark">✓</span></div>
+        <div class="item-content">
+          <div class="item-content"><span class="item-tag tag-shopify">SEO</span></div>
+          <div class="item-text">WHF product page title + meta description are keyword-optimized</div>
+          <div class="item-note">Should include "White Hair Fixer", "Instant hair colour for men", "Anti-grey hair solution India" type keywords in the meta description.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 7: POST-LAUNCH MONITORING -->
+  <div class="section">
+    <div class="section-header priority-low" onclick="toggleSection(this)" aria-expanded="false">
+      <span class="section-icon">📊</span>
+      <span class="section-title">Post-Launch — Monitor in First 2 Hours</span>
+      <span class="section-count" data-section-count></span>
+      <span class="section-chevron">▼</span>
+    </div>
+    <div class="section-body collapsed" data-section-body>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="checkbox"><span class="check-mark">✓</span></div>
+        <div class="item-content">
+          <div class="item-content"><span class="item-tag tag-google">Google</span></div>
+          <div class="item-text">Check Google Ads campaigns are live and showing impressions (CT-WHF + Native Hooks)</div>
+          <div class="item-note">After making theme changes, occasionally Shopify apps / tracking scripts can break. Verify your Google Ads are still receiving traffic within 30 mins of launch.</div>
+        </div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="checkbox"><span class="check-mark">✓</span></div>
+        <div class="item-content">
+          <div class="item-content"><span class="item-tag tag-meta">Meta</span></div>
+          <div class="item-text">Check Meta Ads campaigns — pixel events still firing after launch</div>
+          <div class="item-note">Go to Meta Events Manager → Test Events → confirm PageView, ViewContent, AddToCart are still being received after your theme changes went live.</div>
+        </div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="checkbox"><span class="check-mark">✓</span></div>
+        <div class="item-content">
+          <div class="item-content"><span class="item-tag tag-shopify">Shopify</span></div>
+          <div class="item-text">Monitor Shopify orders panel for any new orders coming through correctly</div>
+          <div class="item-note">Keep Shopify admin open for first 2 hours. Confirm real orders show complete information (customer name, address, product, amount). Catch any Shiprocket sync issues early.</div>
+        </div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="checkbox"><span class="check-mark">✓</span></div>
+        <div class="item-content">
+          <div class="item-content"><span class="item-tag tag-shiprocket">Shiprocket</span></div>
+          <div class="item-text">Shiprocket dashboard — orders syncing from Shopify in real time</div>
+          <div class="item-note">Login to Shiprocket → Orders. First real order should appear within 5 mins of it being placed on Shopify. If it doesn't, check the Shopify–Shiprocket integration webhook settings.</div>
+        </div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="checkbox"><span class="check-mark">✓</span></div>
+        <div class="item-content">
+          <div class="item-content"><span class="item-tag tag-shopify">Shopify</span></div>
+          <div class="item-text">Website loads without errors on your phone after going live</div>
+          <div class="item-note">Sometimes theme publishing introduces cached errors. Hard-refresh (Ctrl+Shift+R) and visit on mobile data (not WiFi) to simulate a real customer visit.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- NOTES -->
+  <div class="notes-panel">
+    <h3>🗒️ Launch Notes (auto-saved)</h3>
+    <textarea id="launchNotes" placeholder="Write any issues you find while testing, things to revisit after launch, or notes for your team member managing ads..."></textarea>
+  </div>
+
+  <!-- LAUNCH GATE -->
+  <div class="launch-gate">
+    <div class="launch-gate-progress" id="launchGateNum">0%</div>
+    <div class="launch-gate-sub" id="launchGateSub">Complete all critical items before going live at 2 AM</div>
+    <h2 id="launchGateTitle">Checklist In Progress</h2>
+    <p id="launchGateText">Focus on the 🚨 Critical sections first — Shiprocket Checkout + Pixel Tracking.</p>
+  </div>
+
+  <!-- FOOTER ACTIONS -->
+  <div class="footer-actions" style="margin-top:24px;">
+    <button class="btn btn-primary" onclick="window.print()">🖨️ Print Checklist</button>
+    <button class="btn btn-ghost" onclick="resetAll()">↺ Reset All</button>
+    <button class="btn btn-ghost" onclick="collapseAll()">Collapse All</button>
+  </div>
+
+</main>
+
+<script>
+  const STORAGE_KEY = 'bs_launch_checklist_v1';
+  const NOTES_KEY = 'bs_launch_notes_v1';
+
+  function save() {
+    const checks = [...document.querySelectorAll('.check-item')].map(el => el.classList.contains('checked'));
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(checks));
+  }
+
+  function load() {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+    const items = [...document.querySelectorAll('.check-item')];
+    items.forEach((el, i) => { if (saved[i]) el.classList.add('checked'); });
+    // Notes
+    const notes = localStorage.getItem(NOTES_KEY) || '';
+    document.getElementById('launchNotes').value = notes;
+  }
+
+  function toggleCheck(el) {
+    el.classList.toggle('checked');
+    save();
+    updateCounts();
+  }
+
+  function toggleSection(header) {
+    const expanded = header.getAttribute('aria-expanded') === 'true';
+    header.setAttribute('aria-expanded', !expanded);
+    const body = header.nextElementSibling;
+    body.classList.toggle('collapsed', expanded);
+  }
+
+  function collapseAll() {
+    document.querySelectorAll('.section-header').forEach(h => {
+      h.setAttribute('aria-expanded', 'false');
+      h.nextElementSibling.classList.add('collapsed');
+    });
+  }
+
+  function updateCounts() {
+    const allItems = document.querySelectorAll('.check-item');
+    const checkedItems = document.querySelectorAll('.check-item.checked');
+    const total = allItems.length;
+    const done = checkedItems.length;
+    const pct = total ? Math.round((done / total) * 100) : 0;
+
+    document.getElementById('cntTotal').textContent = total;
+    document.getElementById('cntDone').textContent = done;
+    document.getElementById('cntLeft').textContent = total - done;
+    document.getElementById('cntPct').textContent = pct + '%';
+    document.getElementById('progressFill').style.width = pct + '%';
+    document.getElementById('launchGateNum').textContent = pct + '%';
+
+    // Per section counts
+    document.querySelectorAll('.section').forEach(section => {
+      const items = section.querySelectorAll('.check-item');
+      const done = section.querySelectorAll('.check-item.checked');
+      const countEl = section.querySelector('[data-section-count]');
+      if (countEl) countEl.textContent = `${done.length}/${items.length}`;
+    });
+
+    // Gate message
+    const title = document.getElementById('launchGateTitle');
+    const text = document.getElementById('launchGateText');
+    const sub = document.getElementById('launchGateSub');
+
+    if (pct === 100) {
+      title.textContent = '🚀 You\'re Ready to Go Live!';
+      text.textContent = 'All items checked. You can confidently publish at 2 AM. Jai Beards & Shears! 🔥';
+      sub.textContent = 'Ship it, bhai. Time to get those orders.';
+    } else if (pct >= 75) {
+      title.textContent = '⚡ Almost There';
+      text.textContent = 'Great progress! Finish the remaining items, especially any 🚨 Critical ones.';
+      sub.textContent = `${total - done} items left to check.`;
+    } else if (pct >= 40) {
+      title.textContent = '🔧 In Progress';
+      text.textContent = 'Keep going — focus on Shiprocket Checkout and Pixel tracking first.';
+      sub.textContent = `${total - done} items left to check.`;
+    } else {
+      title.textContent = 'Checklist In Progress';
+      text.textContent = 'Focus on the 🚨 Critical sections first — Shiprocket Checkout + Pixel Tracking.';
+      sub.textContent = 'Complete all critical items before going live at 2 AM.';
+    }
+  }
+
+  function resetAll() {
+    if (!confirm('Reset all checkmarks? This cannot be undone.')) return;
+    document.querySelectorAll('.check-item').forEach(el => el.classList.remove('checked'));
+    localStorage.removeItem(STORAGE_KEY);
+    updateCounts();
+  }
+
+  // Notes autosave
+  document.getElementById('launchNotes').addEventListener('input', function() {
+    localStorage.setItem(NOTES_KEY, this.value);
+  });
+
+  // Init
+  load();
+  updateCounts();
+</script>
+</body>
+</html>
